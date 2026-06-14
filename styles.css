@@ -8,9 +8,13 @@
   --navy: #0e2244;       /* royal navy */
   --gold: #d4a548;
   --green: #2d5d3a;
+  --hotel: #2d5d3a;      /* hotel = green */
   --bf: #d4a548;         /* breakfast = gold */
   --dn: #c8303f;         /* dinner = red */
   --st: #0e2244;         /* sights = navy */
+  --tier-cheap: #2d5d3a;
+  --tier-mid: #b8893a;
+  --tier-splurge: #6b1f2a;
   --paper-shadow: 0 1px 0 rgba(26,23,20,.06), 0 12px 28px rgba(26,23,20,.08);
 }
 
@@ -448,6 +452,7 @@ body::before {
 .swatch-bf { background: var(--gold); }
 .swatch-dn { background: var(--red); }
 .swatch-st { background: var(--navy); }
+.swatch-ho { background: var(--green); }
 
 #map {
   height: 70vh;
@@ -494,6 +499,27 @@ body::before {
 .pin-st { background: var(--navy); color: var(--cream); }
 .pin-st .pin-inner { color: var(--cream); }
 
+/* Hotel pin — distinct, larger, star icon */
+.pin-hotel {
+  width: 42px;
+  height: 42px;
+  border-radius: 50% 50% 50% 0;
+  border: 3px solid var(--ink);
+  background: var(--green);
+  transform: rotate(-45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 3px 0 var(--ink), 0 0 0 5px rgba(212,165,72,.35);
+}
+.pin-hotel-inner {
+  transform: rotate(45deg);
+  color: var(--gold);
+  font-size: 1.3rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
 /* Leaflet popup styling */
 .leaflet-popup-content-wrapper {
   background: var(--cream);
@@ -525,6 +551,21 @@ body::before {
   margin-bottom: 0.4rem;
   display: block;
 }
+.leaflet-popup-content .pop-tier {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 0.15rem 0.5rem;
+  margin-bottom: 0.4rem;
+  border: 1px solid currentColor;
+  font-weight: 700;
+}
+.leaflet-popup-content .pop-tier-cheap { color: var(--tier-cheap); }
+.leaflet-popup-content .pop-tier-mid { color: var(--tier-mid); }
+.leaflet-popup-content .pop-tier-splurge { color: var(--tier-splurge); }
+
 .leaflet-popup-content .pop-addr {
   font-family: 'Space Mono', monospace;
   font-size: 0.7rem;
@@ -600,4 +641,86 @@ body::before {
   .card-num { font-size: 3.5rem; right: 0.7rem; }
   #map { height: 60vh; min-height: 400px; box-shadow: 5px 5px 0 var(--ink); }
   .masthead-top { font-size: 0.65rem; letter-spacing: 0.1em; }
+}
+
+/* ------------- TIER BANDS ------------- */
+.tier-band {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  max-width: 880px;
+  margin: 2.5rem auto 1.4rem;
+  padding: 0.9rem 1.2rem 1rem;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px dashed var(--ink-soft);
+  position: relative;
+}
+.tier-band::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 60px;
+  height: 6px;
+  background: var(--tier-cheap);
+}
+.tier-band.tier-mid::before { background: var(--tier-mid); }
+.tier-band.tier-splurge::before { background: var(--tier-splurge); }
+
+.tier-num {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+  color: var(--tier-cheap);
+  flex-shrink: 0;
+}
+.tier-mid .tier-num { color: var(--tier-mid); }
+.tier-splurge .tier-num { color: var(--tier-splurge); }
+
+.tier-band h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 800;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.tier-band p {
+  margin: 0.2rem 0 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-soft);
+}
+.tier-band > div {
+  flex: 1;
+}
+@media (max-width: 520px) {
+  .tier-band {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem 0.9rem;
+  }
+}
+
+/* Tier-colored price pills on cards */
+.card-cheap .card-price { background: var(--tier-cheap); color: var(--cream); border-color: var(--tier-cheap); }
+.card-mid .card-price { background: var(--tier-mid); color: var(--cream); border-color: var(--tier-mid); }
+.card-splurge .card-price { background: var(--tier-splurge); color: var(--cream); border-color: var(--tier-splurge); }
+
+/* Splurge cards get a subtle gold edge */
+.card-splurge {
+  border-color: var(--tier-splurge);
+  box-shadow: 0 1px 0 rgba(26,23,20,.06), 0 12px 28px rgba(107,31,42,.15);
+}
+.card-splurge::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--tier-splurge));
+  z-index: 2;
 }

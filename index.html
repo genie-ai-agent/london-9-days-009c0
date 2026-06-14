@@ -25,8 +25,8 @@
   <div class="masthead-stats">
     <div><strong>9</strong><span>Breakfasts</span></div>
     <div><strong>9</strong><span>Dinners</span></div>
-    <div><strong>12</strong><span>Sights</span></div>
-    <div><strong>1</strong><span>Map</span></div>
+    <div><strong>30</strong><span>Sights</span></div>
+    <div><strong>1</strong><span>Hotel</span></div>
   </div>
 </header>
 
@@ -41,25 +41,65 @@
   <div class="chapter-head">
     <span class="chapter-num">I.</span>
     <h2>The Breakfast Nine</h2>
-    <p class="chapter-sub">Bombay rolls, retro caffs, canal-side toast. All under £30/$40 a head.</p>
+    <p class="chapter-sub">Three cheap, three mid-range, three splurge. From a 1946 caff to the Ritz Palm Court.</p>
   </div>
-  <div class="card-grid" id="breakfast-grid"></div>
+
+  <div class="tier-band tier-cheap">
+    <span class="tier-num">i</span>
+    <h3>Cheap &amp; cheerful</h3>
+    <p>Under $20 a head. Caffs, bakeries, family-run institutions.</p>
+  </div>
+  <div class="card-grid" id="breakfast-grid-cheap"></div>
+
+  <div class="tier-band tier-mid">
+    <span class="tier-num">ii</span>
+    <h3>Mid-range</h3>
+    <p>Around $50 a head. The buzzy ones worth queueing for.</p>
+  </div>
+  <div class="card-grid" id="breakfast-grid-mid"></div>
+
+  <div class="tier-band tier-splurge">
+    <span class="tier-num">iii</span>
+    <h3>Splurge</h3>
+    <p>Best of the best. Forget the bill, this is the memory.</p>
+  </div>
+  <div class="card-grid" id="breakfast-grid-splurge"></div>
 </section>
 
 <section id="dinners" class="chapter chapter-dinner">
   <div class="chapter-head">
     <span class="chapter-num">II.</span>
     <h2>The Dinner Nine</h2>
-    <p class="chapter-sub">Dining in pitch black, on a barge, inside an old courtroom, on a double-decker bus. London does theatre well.</p>
+    <p class="chapter-sub">From a £14 plate of pasta in Borough to three Michelin stars in Mayfair.</p>
   </div>
-  <div class="card-grid" id="dinner-grid"></div>
+
+  <div class="tier-band tier-cheap">
+    <span class="tier-num">i</span>
+    <h3>Cheap &amp; cheerful</h3>
+    <p>Under $20 a head. Pasta counters, steamed buns, pizza on a bus.</p>
+  </div>
+  <div class="card-grid" id="dinner-grid-cheap"></div>
+
+  <div class="tier-band tier-mid">
+    <span class="tier-num">ii</span>
+    <h3>Mid-range</h3>
+    <p>Around $50 a head. The unique-vibe rooms: courtrooms, darkness, fairy lights.</p>
+  </div>
+  <div class="card-grid" id="dinner-grid-mid"></div>
+
+  <div class="tier-band tier-splurge">
+    <span class="tier-num">iii</span>
+    <h3>Splurge</h3>
+    <p>Best of the best. Three of the most legendary dining rooms in the country.</p>
+  </div>
+  <div class="card-grid" id="dinner-grid-splurge"></div>
 </section>
 
 <section id="sights" class="chapter chapter-sights">
   <div class="chapter-head">
     <span class="chapter-num">III.</span>
-    <h2>The Tourist Canon</h2>
-    <p class="chapter-sub">The classics. Skip them and your friends will ask why. Do them and you'll see why.</p>
+    <h2>Thirty Things to Do</h2>
+    <p class="chapter-sub">The classics, the museums, the parks, the neighbourhoods. Pick a handful per day, group them by area.</p>
   </div>
   <div class="sights-grid" id="sights-grid"></div>
 </section>
@@ -68,9 +108,10 @@
   <div class="chapter-head">
     <span class="chapter-num">IV.</span>
     <h2>The Map</h2>
-    <p class="chapter-sub">Every spot above, plotted. Toggle layers. Click a pin to see what's there.</p>
+    <p class="chapter-sub">Every spot above, plotted, plus your hotel. Toggle layers. Click a pin for the full card.</p>
   </div>
   <div class="map-controls">
+    <button class="map-toggle active" data-layer="hotel"><span class="swatch swatch-ho"></span> Hotel</button>
     <button class="map-toggle active" data-layer="breakfast"><span class="swatch swatch-bf"></span> Breakfasts</button>
     <button class="map-toggle active" data-layer="dinner"><span class="swatch swatch-dn"></span> Dinners</button>
     <button class="map-toggle active" data-layer="sight"><span class="swatch swatch-st"></span> Sights</button>
@@ -91,7 +132,7 @@
     </div>
     <div>
       <h4>Eat smart</h4>
-      <p>Book dinners 2–3 weeks ahead. Most breakfast spots are walk-in. Tip ~12.5% if not on the bill.</p>
+      <p>Book splurge dinners 2–3 months ahead, mid-range 2 weeks. Most cheap spots are walk-in. Tip ~12.5% if not on the bill.</p>
     </div>
     <div>
       <h4>One rule</h4>
